@@ -18,8 +18,24 @@ import { NotImplementedError } from '../extensions/index.js';
  *   this.next = null;
  * }
  */
+export default function removeKFromList(l, k) {
+  // Создаём фиктивный узел перед головой списка
+  // Это упрощает обработку случая, когда голова содержит k
+  const dummy = { value: 0, next: l };
+  let current = dummy;
 
-export default function removeKFromList(/* l, k */) {
-  throw new NotImplementedError('Not implemented');
-  // remove line with error and write your code here
+  // Проходим по списку
+  while (current.next !== null) {
+    if (current.next.value === k) {
+      // Пропускаем узел со значением k
+      // "current.next" теперь указывает на узел после удалённого
+      current.next = current.next.next;
+    } else {
+      // Двигаемся дальше
+      current = current.next;
+    }
+  }
+
+  // Возвращаем список без фиктивного узла
+  return dummy.next;
 }
